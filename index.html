@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO Connect | Sistema de Agendamento</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E55A2B;
+            --primary-light: #FF9D7A;
+            --secondary: #2D3748;
+            --accent: #FF9F1C;
+            --light: #F7FAFC;
+            --white: #FFFFFF;
+            --gray: #A0AEC0;
+            --success: #48BB78;
+            --error: #F56565;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+            color: var(--secondary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Particles Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        nav a:hover:before, nav a.active:before {
+            width: 80%;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white !important;
+            padding: 10px 25px !important;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .nav-cta:before {
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 16px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover:before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 80px 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .card:hover:before {
+            width: 8px;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .tabs-header {
+            display: flex;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            padding: 0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            transition: var(--transition);
+        }
+
+        .tab:hover:before {
+            left: 100%;
+        }
+
+        .tab.active {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: var(--light);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+            background: var(--white);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Calendar */
+        .calendar-container {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .calendar-nav {
+            background: var(--light);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--secondary);
+        }
+
+        .calendar-nav:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-day {
+            text-align: center;
+            font-weight: 600;
+            padding: 15px;
+            color: var(--secondary);
+            font-size: 14px;
+        }
+
+        .calendar-date {
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            font-weight: 500;
+            background: var(--light);
+        }
+
+        .calendar-date:hover {
+            background: var(--primary-light);
+            transform: scale(1.05);
+            color: white;
+        }
+
+        .calendar-date.selected {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+            transform: scale(1.05);
+        }
+
+        .calendar-date.disabled {
+            color: var(--gray);
+            cursor: not-allowed;
+            background: #F7FAFC;
+        }
+
+        .calendar-date.today {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Time Slots */
+        .time-slots-container {
+            margin-top: 30px;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .time-slot {
+            padding: 15px;
+            text-align: center;
+            background: var(--light);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            border: 2px solid transparent;
+        }
+
+        .time-slot:hover {
+            background: var(--primary-light);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .time-slot.selected {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .time-slot.booked {
+            background: #FED7D7;
+            color: var(--error);
+            cursor: not-allowed;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .time-slot.booked:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--error);
+            transform: rotate(-15deg);
+        }
+
+        /* Appointments */
+        .appointments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .appointment-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .appointment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .appointment-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+
+        .appointment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .appointment-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light);
+            color: var(--secondary);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--secondary), #1A202C);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h3 {
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .tabs-header {
+                flex-direction: column;
+            }
+
+            .appointments-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            padding: 20px 25px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 10000;
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-left: 4px solid var(--success);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="logo-text">TO Connect</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Agendar</a></li>
+                        <li><a href="#">Terapeutas</a></li>
+                        <li><a href="#">Serviços</a></li>
+                        <li><a href="#">Sobre</a></li>
+                        <li><a href="#" class="nav-cta">Minha Conta</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Agendamento Inteligente para Terapia Ocupacional</h1>
+                <p>Conectamos você aos melhores terapeutas ocupacionais com agendamento simplificado e acompanhamento personalizado.</p>
+                <a href="#agendar" class="btn">
+                    <i class="fas fa-calendar-plus"></i>
+                    Agendar Consulta
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Notification -->
+            <div class="notification" id="notification">
+                <div class="notification-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div>
+                    <h4>Agendamento Confirmado!</h4>
+                    <p>Sua consulta foi agendada com sucesso.</p>
+                </div>
+            </div>
+
+            <div class="section-title" id="agendar">
+                <h2>Agendar Consulta</h2>
+                <p>Preencha os dados abaixo para agendar sua sessão</p>
+            </div>
+
+            <!-- Tabs Container -->
+            <div class="tabs-container">
+                <div class="tabs-header">
+                    <div class="tab active" data-tab="paciente">
+                        <i class="fas fa-user"></i> Dados Pessoais
+                    </div>
+                    <div class="tab" data-tab="terapeuta">
+                        <i class="fas fa-user-md"></i> Escolher Terapeuta
+                    </div>
+                    <div class="tab" data-tab="agendamento">
+                        <i class="fas fa-calendar-alt"></i> Data e Horário
+                    </div>
+                </div>
+
+                <!-- Paciente Tab -->
+                <div class="tab-content active" id="paciente">
+                    <form id="paciente-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="nome">
+                                    <i class="fas fa-user"></i> Nome Completo
+                                </label>
+                                <input type="text" id="nome" class="form-control" placeholder="Seu nome completo" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="cpf">
+                                    <i class="fas fa-id-card"></i> CPF
+                                </label>
+                                <input type="text" id="cpf" class="form-control" placeholder="000.000.000-00" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="email">
+                                    <i class="fas fa-envelope"></i> E-mail
+                                </label>
+                                <input type="email" id="email" class="form-control" placeholder="seu@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="telefone">
+                                    <i class="fas fa-phone"></i> Telefone
+                                </label>
+                                <input type="tel" id="telefone" class="form-control" placeholder="(00) 00000-0000" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="data-nascimento">
+                                    <i class="fas fa-birthday-cake"></i> Data de Nascimento
+                                </label>
+                                <input type="date" id="data-nascimento" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="convenio">
+                                    <i class="fas fa-file-medical"></i> Convênio
+                                </label>
+                                <select id="convenio" class="form-control">
+                                    <option value="">Selecione seu convênio</option>
+                                    <option value="unimed">Unimed</option>
+                                    <option value="amil">Amil</option>
+                                    <option value="sulamerica">SulAmérica</option>
+                                    <option value="bradesco">Bradesco Saúde</option>
+                                    <option value="particular">Particular</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="observacoes">
+                                <i class="fas fa-notes-medical"></i> Observações
+                            </label>
+                            <textarea id="observacoes" class="form-control" rows="3" placeholder="Alguma informação adicional que considerar importante..."></textarea>
+                        </div>
+
+                        <div style="text-align: right; margin-top: 30px;">
+                            <button type="button" class="btn" id="next-to-terapeuta">
+                                Próximo <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Terapeuta Tab -->
+                <div class="tab-content" id="terapeuta">
+                    <form id="terapeuta-form">
+                        <div class="form-group">
+                            <label class="form-label" for="especialidade">
+                                <i class="fas fa-stethoscope"></i> Especialidade
+                            </label>
+                            <select id="especialidade" class="form-control" required>
+                                <option value="">Selecione uma especialidade</option>
+                                <option value="pediatria">Terapia Ocupacional Pediátrica</option>
+                                <option value="geriatria">Terapia Ocupacional Geriátrica</option>
+                                <option value="neurologia">Terapia Ocupacional Neurológica</option>
+                                <option value="mental">Terapia Ocupacional em Saúde Mental</option>
+                                <option value="reabilitacao">Reabilitação Funcional</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="terapeuta">
+                                <i class="fas fa-user-md"></i> Terapeuta
+                            </label>
+                            <select id="terapeuta" class="form-control" required>
+                                <option value="">Selecione um terapeuta</option>
+                                <option value="dra-silva">Dra. Maria Silva - Pediatria</option>
+                                <option value="dr-santos">Dr. João Santos - Neurologia</option>
+                                <option value="dra-oliveira">Dra. Ana Oliveira - Geriatria</option>
+                                <option value="dr-costa">Dr. Pedro Costa - Saúde Mental</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="motivo">
+                                <i class="fas fa-file-medical"></i> Motivo da Consulta
+                            </label>
+                            <textarea id="motivo" class="form-control" rows="4" placeholder="Descreva brevemente o motivo da consulta..." required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="primeira-vez">
+                                    <i class="fas fa-calendar-check"></i> Tipo de Consulta
+                                </label>
+                                <select id="primeira-vez" class="form-control">
+                                    <option value="primeira">Primeira Consulta</option>
+                                    <option value="retorno">Consulta de Retorno</option>
+                                    <option value="avaliacao">Avaliação</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="urgencia">
+                                    <i class="fas fa-exclamation-triangle"></i> Urgência
+                                </label>
+                                <select id="urgencia" class="form-control">
+                                    <option value="normal">Normal</option>
+                                    <option value="urgente">Urgente</option>
+                                    <option value="muito-urgente">Muito Urgente</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+                            <button type="button" class="btn btn-outline" id="back-to-paciente">
+                                <i class="fas fa-arrow-left"></i> Voltar
+                            </button>
+                            <button type="button" class="btn" id="next-to-agendamento">
+                                Próximo <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Agendamento Tab -->
+                <div class="tab-content" id="agendamento">
+                    <form id="agendamento-form">
+                        <div class="calendar-container">
+                            <div class="calendar-header">
+                                <div class="calendar-nav" id="prev-month">
+                                    <i class="fas fa-chevron-left"></i>
+                                </div>
+                                <h3 id="current-month">Junho 2023</h3>
+                                <div class="calendar-nav" id="next-month">
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </div>
+
+                            <div class="calendar-grid" id="calendar-dates">
+                                <!-- Calendar dates will be generated by JavaScript -->
+                            </div>
+
+                            <div class="time-slots-container">
+                                <h4 style="margin-bottom: 15px;">Horários Disponíveis</h4>
+                                <div class="time-slots" id="time-slots">
+                                    <!-- Time slots will be generated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+                            <button type="button" class="btn btn-outline" id="back-to-terapeuta">
+                                <i class="fas fa-arrow-left"></i> Voltar
+                            </button>
+                            <button type="submit" class="btn" id="submit-appointment">
+                                <span id="submit-text">Confirmar Agendamento</span>
+                                <div class="loading" id="submit-loading" style="display: none;"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Appointments Section -->
+            <div class="section-title" style="margin-top: 80px;">
+                <h2>Meus Agendamentos</h2>
+                <p>Gerencie suas consultas agendadas</p>
+            </div>
+
+            <div class="appointments-grid" id="appointments-list">
+                <!-- Appointments will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <div class="logo-icon" style="width: 40px; height: 40px;">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="logo-text">TO Connect</div>
+                    </div>
+                    <p>Conectando pacientes e terapeutas ocupacionais com agendamento simplificado e atendimento humanizado.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#">Agendar Consulta</a></li>
+                        <li><a href="#">Nossos Terapeutas</a></li>
+                        <li><a href="#">Especialidades</a></li>
+                        <li><a href="#">Planos Aceitos</a></li>
+                        <li><a href="#">Perguntas Frequentes</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> (11) 9999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@toconnect.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Rua Exemplo, 123 - São Paulo, SP</li>
+                        <li><i class="fas fa-clock"></i> Seg-Sex: 8h-18h | Sáb: 8h-12h</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 TO Connect. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Initialize Particles.js
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#FF6B35" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#FF9D7A",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            }
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        // Sample data
+        let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+
+        // DOM Elements
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const notification = document.getElementById('notification');
+        const submitButton = document.getElementById('submit-appointment');
+        const submitText = document.getElementById('submit-text');
+        const submitLoading = document.getElementById('submit-loading');
+
+        // Tab Navigation
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(tc => tc.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Navigation Buttons
+        document.getElementById('next-to-terapeuta').addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(tc => tc.classList.remove('active'));
+            
+            document.querySelector('.tab[data-tab="terapeuta"]').classList.add('active');
+            document.getElementById('terapeuta').classList.add('active');
+        });
+
+        document.getElementById('back-to-paciente').addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(tc => tc.classList.remove('active'));
+            
+            document.querySelector('.tab[data-tab="paciente"]').classList.add('active');
+            document.getElementById('paciente').classList.add('active');
+        });
+
+        document.getElementById('next-to-agendamento').addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(tc => tc.classList.remove('active'));
+            
+            document.querySelector('.tab[data-tab="agendamento"]').classList.add('active');
+            document.getElementById('agendamento').classList.add('active');
+        });
+
+        document.getElementById('back-to-terapeuta').addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(tc => tc.classList.remove('active'));
+            
+            document.querySelector('.tab[data-tab="terapeuta"]').classList.add('active');
+            document.getElementById('terapeuta').classList.add('active');
+        });
+
+        // Calendar functionality
+        let currentDate = new Date();
+        let selectedDate = null;
+        let selectedTime = null;
+
+        function renderCalendar() {
+            const calendarDates = document.getElementById('calendar-dates');
+            const currentMonthElement = document.getElementById('current-month');
+            
+            calendarDates.innerHTML = '';
+            
+            const daysOfWeek = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            
+            daysOfWeek.forEach(day => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = day;
+                calendarDates.appendChild(dayElement);
+            });
+            
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            
+            const prevLastDay = new Date(year, month, 0).getDate();
+            const firstDayIndex = firstDay.getDay();
+            
+            const nextDays = 7 - lastDay.getDay() - 1;
+            
+            const months = [
+                'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+                'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+            ];
+            currentMonthElement.textContent = `${months[month]} ${year}`;
+            
+            for (let i = firstDayIndex; i > 0; i--) {
+                const dateElement = document.createElement('div');
+                dateElement.className = 'calendar-date disabled';
+                dateElement.textContent = prevLastDay - i + 1;
+                calendarDates.appendChild(dateElement);
+            }
+            
+            for (let i = 1; i <= lastDay.getDate(); i++) {
+                const dateElement = document.createElement('div');
+                dateElement.className = 'calendar-date';
+                dateElement.textContent = i;
+                
+                const date = new Date(year, month, i);
+                const today = new Date();
+                
+                if (date.toDateString() === today.toDateString()) {
+                    dateElement.classList.add('today');
+                }
+                
+                const dateString = formatDate(date);
+                
+                if (selectedDate && selectedDate.toDateString() === date.toDateString()) {
+                    dateElement.classList.add('selected');
+                }
+                
+                dateElement.addEventListener('click', () => {
+                    document.querySelectorAll('.calendar-date.selected').forEach(el => {
+                        el.classList.remove('selected');
+                    });
+                    
+                    dateElement.classList.add('selected');
+                    selectedDate = date;
+                    
+                    renderTimeSlots();
+                });
+                
+                calendarDates.appendChild(dateElement);
+            }
+            
+            for (let i = 1; i <= nextDays; i++) {
+                const dateElement = document.createElement('div');
+                dateElement.className = 'calendar-date disabled';
+                dateElement.textContent = i;
+                calendarDates.appendChild(dateElement);
+            }
+        }
+
+        function renderTimeSlots() {
+            const timeSlotsContainer = document.getElementById('time-slots');
+            timeSlotsContainer.innerHTML = '';
+            
+            if (!selectedDate) return;
+            
+            const availableSlots = [
+                '08:00', '09:00', '10:00', '11:00', 
+                '14:00', '15:00', '16:00', '17:00'
+            ];
+            
+            const bookedSlots = appointments
+                .filter(app => app.date === formatDate(selectedDate))
+                .map(app => app.time);
+            
+            availableSlots.forEach(slot => {
+                const slotElement = document.createElement('div');
+                slotElement.className = 'time-slot';
+                
+                if (bookedSlots.includes(slot)) {
+                    slotElement.classList.add('booked');
+                    slotElement.textContent = `${slot}`;
+                } else {
+                    slotElement.textContent = slot;
+                    
+                    slotElement.addEventListener('click', () => {
+                        document.querySelectorAll('.time-slot.selected').forEach(el => {
+                            el.classList.remove('selected');
+                        });
+                        
+                        slotElement.classList.add('selected');
+                        selectedTime = slot;
+                    });
+                }
+                
+                timeSlotsContainer.appendChild(slotElement);
+            });
+        }
+
+        function formatDate(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        document.getElementById('prev-month').addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        });
+
+        document.getElementById('next-month').addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+        // Form Submission
+        document.getElementById('agendamento-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (!selectedDate || !selectedTime) {
+                showNotification('Por favor, selecione uma data e horário para o agendamento.', 'error');
+                return;
+            }
+            
+            submitText.style.display = 'none';
+            submitLoading.style.display = 'inline-block';
+            submitButton.disabled = true;
+            
+            setTimeout(() => {
+                const pacienteData = {
+                    nome: document.getElementById('nome').value,
+                    cpf: document.getElementById('cpf').value,
+                    email: document.getElementById('email').value,
+                    telefone: document.getElementById('telefone').value,
+                    dataNascimento: document.getElementById('data-nascimento').value,
+                    convenio: document.getElementById('convenio').value,
+                    observacoes: document.getElementById('observacoes').value
+                };
+                
+                const terapeutaData = {
+                    especialidade: document.getElementById('especialidade').value,
+                    terapeuta: document.getElementById('terapeuta').value,
+                    motivo: document.getElementById('motivo').value,
+                    primeiraVez: document.getElementById('primeira-vez').value,
+                    urgencia: document.getElementById('urgencia').value
+                };
+                
+                const newAppointment = {
+                    id: Date.now(),
+                    paciente: pacienteData,
+                    terapeuta: terapeutaData,
+                    date: formatDate(selectedDate),
+                    time: selectedTime,
+                    status: 'Agendado'
+                };
+                
+                appointments.push(newAppointment);
+                localStorage.setItem('appointments', JSON.stringify(appointments));
+                
+                renderAppointments();
+                
+                document.getElementById('paciente-form').reset();
+                document.getElementById('terapeuta-form').reset();
+                document.getElementById('agendamento-form').reset();
+                
+                selectedDate = null;
+                selectedTime = null;
+                
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(tc => tc.classList.remove('active'));
+                
+                document.querySelector('.tab[data-tab="paciente"]').classList.add('active');
+                document.getElementById('paciente').classList.add('active');
+                
+                submitText.style.display = 'inline';
+                submitLoading.style.display = 'none';
+                submitButton.disabled = false;
+                
+                showNotification('Agendamento realizado com sucesso!', 'success');
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 2000);
+        });
+
+        // Render Appointments
+        function renderAppointments() {
+            const appointmentsList = document.getElementById('appointments-list');
+            appointmentsList.innerHTML = '';
+            
+            if (appointments.length === 0) {
+                appointmentsList.innerHTML = `
+                    <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 60px;">
+                        <i class="fas fa-calendar-times" style="font-size: 60px; color: var(--gray); margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--secondary); margin-bottom: 10px;">Nenhum agendamento</h3>
+                        <p style="color: var(--gray);">Você ainda não possui consultas agendadas.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            appointments.forEach(appointment => {
+                const date = new Date(appointment.date);
+                const formattedDate = date.toLocaleDateString('pt-BR');
+                
+                let terapeutaNome = '';
+                switch(appointment.terapeuta.terapeuta) {
+                    case 'dra-silva': terapeutaNome = 'Dra. Maria Silva'; break;
+                    case 'dr-santos': terapeutaNome = 'Dr. João Santos'; break;
+                    case 'dra-oliveira': terapeutaNome = 'Dra. Ana Oliveira'; break;
+                    case 'dr-costa': terapeutaNome = 'Dr. Pedro Costa'; break;
+                    default: terapeutaNome = appointment.terapeuta.terapeuta;
+                }
+                
+                const appointmentElement = document.createElement('div');
+                appointmentElement.className = 'appointment-card';
+                appointmentElement.innerHTML = `
+                    <div class="appointment-header">
+                        <div>
+                            <h3>${appointment.paciente.nome}</h3>
+                            <p style="color: var(--primary); font-weight: 500;">${terapeutaNome}</p>
+                        </div>
+                        <div class="appointment-actions">
+                            <button class="btn-icon" data-id="${appointment.id}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon" data-id="${appointment.id}">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <p><i class="far fa-calendar"></i> ${formattedDate} às ${appointment.time}</p>
+                        <p><i class="fas fa-stethoscope"></i> ${appointment.terapeuta.especialidade}</p>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="status" style="background: var(--success); color: white; padding: 5px 15px; border-radius: 20px; font-size: 12px;">
+                            ${appointment.status}
+                        </span>
+                        <button class="btn" style="padding: 8px 20px; font-size: 14px;">
+                            Ver Detalhes
+                        </button>
+                    </div>
+                `;
+                
+                appointmentsList.appendChild(appointmentElement);
+            });
+        }
+
+        // Notification System
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            const icon = notification.querySelector('.notification-icon');
+            const title = notification.querySelector('h4');
+            const text = notification.querySelector('p');
+            
+            text.textContent = message;
+            
+            if (type === 'success') {
+                icon.innerHTML = '<i class="fas fa-check"></i>';
+                icon.style.background = 'var(--success)';
+                title.textContent = 'Sucesso!';
+                notification.style.borderLeftColor = 'var(--success)';
+            } else if (type === 'error') {
+                icon.innerHTML = '<i class="fas fa-exclamation"></i>';
+                icon.style.background = 'var(--error)';
+                title.textContent = 'Erro!';
+                notification.style.borderLeftColor = 'var(--error)';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCalendar();
+            renderAppointments();
+            
+            // Add entrance animations
+            const elements = document.querySelectorAll('.card, .tabs-container, .section-title');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+</body>
+</html>
